@@ -34,7 +34,7 @@ const HIGHLIGHTS = [
 
 export function CaseStudy() {
   return (
-    <section id="work" className="mx-auto max-w-5xl px-6 py-24 sm:px-8">
+    <section id="booking-scheduler" className="mx-auto max-w-7xl px-6 py-24 sm:px-8">
       <p className="font-mono text-xs uppercase tracking-[0.25em] text-accent">case study</p>
       <h2 className="mt-4 font-heading text-3xl font-medium sm:text-4xl">
         Booking Scheduler API
