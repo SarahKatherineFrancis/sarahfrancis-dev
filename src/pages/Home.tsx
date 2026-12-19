@@ -4,6 +4,7 @@ import { Footer } from '../components/layout/Footer'
 import { Nav } from '../components/layout/Nav'
 import { Section } from '../components/layout/Section'
 import { SITE } from '../content/site'
+import { Hero } from '../components/home/Hero'
 
 // Homepage skeleton. Each TODO below is a section to build on its own branch
 // (feat/hero, feat/services, ...), following the final design on the canvas.
@@ -13,17 +14,7 @@ export function Home() {
       <BlueprintBand>
         <Nav tone="blueprint" />
 
-        {/* TODO(feat/hero): headline, intro, buttons and the "Fig. 1" diagram */}
-        <Section className="py-24">
-          <p className="text-2xl font-medium text-cobalt-200">
-            Have you tried turning it off and on again?
-          </p>
-          <h1 className="mt-3 text-6xl leading-[0.9] font-extrabold tracking-tighter sm:text-8xl">
-            Less tech hassle.
-            <br />
-            More business.
-          </h1>
-        </Section>
+        <Hero />
       </BlueprintBand>
 
       {/* TODO(feat/services): four service cards, rendered from src/content/services.ts */}
