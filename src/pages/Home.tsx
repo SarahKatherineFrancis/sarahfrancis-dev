@@ -3,8 +3,8 @@ import { ButtonLink } from '../components/layout/ButtonLink'
 import { Footer } from '../components/layout/Footer'
 import { Nav } from '../components/layout/Nav'
 import { Section } from '../components/layout/Section'
-import { SITE } from '../content/site'
 import { Hero } from '../components/home/Hero'
+import { SITE } from '../content/site'
 
 // Homepage skeleton. Each TODO below is a section to build on its own branch
 // (feat/hero, feat/services, ...), following the final design on the canvas.

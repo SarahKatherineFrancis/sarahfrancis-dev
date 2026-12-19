@@ -1,6 +1,17 @@
 import { ButtonLink } from '../layout/ButtonLink'
 import { Section } from '../layout/Section'
 
+type DiagramStep = {
+  label: string
+  connector?: string
+}
+
+const STEPS: DiagramStep[] = [
+  { label: 'Website', connector: 'enquiry' },
+  { label: 'CRM', connector: 'follow-up' },
+  { label: 'Email + booking' },
+]
+
 export function Hero() {
   return (
     <Section className="flex flex-wrap items-end gap-14 pt-16 pb-24">
@@ -17,8 +28,8 @@ export function Hero() {
         </h1>
 
         <p className="mt-8 max-w-xl text-xl font-medium">
-          Still broken? I set up, fix and look after the tech your
-          business runs on, from your website and email to the automations between them.
+          Still broken? I set up, fix and look after the tech your business runs on, from your
+          website and email to the automations between them.
         </p>
 
         <div className="mt-9 flex flex-wrap gap-3">
@@ -33,7 +44,24 @@ export function Hero() {
       </div>
 
       {/* Right column: Fig. 1 diagram */}
-      {/* TODO */}
+      <figure className="min-w-[280px] flex-[0_1_360px] border-[1.5px] border-dashed border-cobalt-100 p-7 font-mono text-sm">
+        <figcaption className="mb-3 text-xs text-cobalt-100">
+          FIG. 1 — YOUR BUSINESS, WIRED UP
+        </figcaption>
+
+        {STEPS.map((step) => (
+          <div key={step.label}>
+            <div className="border-[1.5px] border-white px-4 py-3 uppercase">{step.label}</div>
+
+            {step.connector && <p className="py-2 pl-5 text-cobalt-100">│ {step.connector}</p>}
+          </div>
+        ))}
+
+        <p className="py-2 pl-5 text-cobalt-100" aria-hidden="true">
+          │
+        </p>
+        <div className="bg-ink px-4 py-3 font-bold">NEW CUSTOMER ✓</div>
+      </figure>
     </Section>
   )
 }
