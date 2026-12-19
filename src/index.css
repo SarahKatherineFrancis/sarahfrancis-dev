@@ -1,13 +1,45 @@
 @import 'tailwindcss';
 
+/*
+ * Design tokens — from the "Blueprint × Swiss" design.
+ * Each token becomes a Tailwind utility, e.g. --color-cobalt -> bg-cobalt / text-cobalt.
+ */
 @theme {
-  --color-ink: #14161c;
-  --color-paper: #eceae4;
-  --color-accent: #e3a857;
+  /* Brand */
+  --color-cobalt: #2b45ff;
+  --color-cobalt-50: #f2f4ff; /* light blue section background */
+  --color-cobalt-100: #dce2ff; /* labels and dashed lines on the blueprint band */
+  --color-cobalt-200: #e6eaff; /* body text on the blueprint band */
+  --color-periwinkle: #8c9bff; /* cobalt that stays readable on dark backgrounds */
 
-  --font-sans: 'Inter', sans-serif;
-  --font-mono: 'JetBrains Mono', monospace;
-  --font-heading: 'Space Grotesk', sans-serif;
+  /* Neutrals */
+  --color-ink: #0b0b0f; /* near-black: text, buttons, dark sections */
+  --color-paper: #f5f6fa; /* light text on dark sections */
+  --color-muted: #444a55; /* body copy on white */
+  --color-subtle: #555a66; /* secondary copy on white */
+  --color-rule: #d5d7dd; /* thin divider lines */
+
+  /* Default accent is cobalt; .theme-dark swaps it for a lighter shade. */
+  --color-accent: var(--color-cobalt);
+
+  /* Type */
+  --font-sans: 'Inter Tight', system-ui, sans-serif;
+  --font-heading: 'Inter Tight', system-ui, sans-serif;
+  --font-mono: 'Space Mono', ui-monospace, monospace;
+}
+
+/* Dark pages (e.g. the /work case study) use a lighter accent for contrast on ink. */
+.theme-dark {
+  --color-accent: var(--color-periwinkle);
+}
+
+/* The cobalt "blueprint" background with a 40px grid. */
+@utility bg-blueprint {
+  background-color: var(--color-cobalt);
+  background-image:
+    linear-gradient(rgb(255 255 255 / 0.1) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(255 255 255 / 0.1) 1px, transparent 1px);
+  background-size: 40px 40px;
 }
 
 @keyframes pulse-node {
@@ -25,7 +57,25 @@
   animation: pulse-node 1.8s ease-out infinite;
 }
 
+@media (prefers-reduced-motion: reduce) {
+  .animate-pulse-node {
+    animation: none;
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
 body {
-  background-color: var(--color-ink);
-  color: var(--color-paper);
+  background-color: #ffffff;
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
 }
